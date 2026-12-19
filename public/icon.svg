@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#065f46" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ball" cx="34%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fca5a5" />
+      <stop offset="45%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </radialGradient>
+    <clipPath id="ballClip">
+      <circle cx="256" cy="284" r="134" />
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="230" r="210" fill="url(#sun)" />
+  <!-- Meadow ground arc -->
+  <path d="M0 400 Q256 355 512 400 L512 512 L0 512 Z" fill="#15803d" />
+  <path d="M0 412 Q256 368 512 412 L512 432 Q256 388 0 432 Z" fill="#4ade80" opacity="0.7" />
+  <!-- Farmer Sphere -->
+  <circle cx="256" cy="284" r="134" fill="url(#ball)" stroke="#7f1d1d" stroke-width="8" />
+  <g clip-path="url(#ballClip)">
+    <rect x="115" y="316" width="282" height="118" fill="#2563eb" />
+    <rect x="178" y="256" width="32" height="90" rx="6" fill="#1d4ed8" />
+    <rect x="302" y="256" width="32" height="90" rx="6" fill="#1d4ed8" />
+    <rect x="192" y="302" width="128" height="62" fill="#1d4ed8" />
+    <circle cx="194" cy="322" r="11" fill="#fbbf24" />
+    <circle cx="318" cy="322" r="11" fill="#fbbf24" />
+  </g>
+  <!-- Rosy cheeks & Eyes -->
+  <ellipse cx="194" cy="288" rx="16" ry="10" fill="#fb7185" opacity="0.55" />
+  <ellipse cx="318" cy="288" rx="16" ry="10" fill="#fb7185" opacity="0.55" />
+  <ellipse cx="224" cy="252" rx="22" ry="28" fill="#ffffff" />
+  <ellipse cx="288" cy="252" rx="22" ry="28" fill="#ffffff" />
+  <circle cx="231" cy="256" r="12" fill="#0f172a" />
+  <circle cx="295" cy="256" r="12" fill="#0f172a" />
+  <circle cx="226" cy="249" r="5" fill="#ffffff" />
+  <circle cx="290" cy="249" r="5" fill="#ffffff" />
+  <path d="M234 294 Q256 314 278 294" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" />
+  <!-- Woven Farmer Straw Hat -->
+  <ellipse cx="256" cy="176" rx="176" ry="38" fill="#eab308" stroke="#a16207" stroke-width="8" />
+  <path d="M164 170 Q186 72 256 68 Q326 72 348 170 Z" fill="#facc15" stroke="#a16207" stroke-width="8" />
+  <rect x="167" y="138" width="178" height="28" rx="6" fill="#dc2626" />
+</svg>

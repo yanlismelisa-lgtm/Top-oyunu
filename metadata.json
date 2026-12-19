@@ -1,0 +1,6 @@
+{
+  "name": "Kırmızı Küre: Gelişmiş Fizik Platformu",
+  "description": "Red Ball tarzında gelişmiş 2D fizik motoru, özel yetenekler, boss savaşı ve bölüm editörü içeren aksiyon platform oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+ * Page & Screen Transitions (Enter + Exit)
+ * ========================================================= */
+@keyframes pageEnterForward {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pageExitForward {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+}
+
+@keyframes pageEnterBack {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pageExitBack {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+}
+
+@keyframes gameEnter {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+    filter: brightness(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes gameExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+}
+
+@keyframes screenCurtainPulse {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.page-transition-enter-forward {
+  animation: pageEnterForward 360ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+.page-transition-exit-forward {
+  animation: pageExitForward 220ms var(--ease-exit) both;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.page-transition-enter-back {
+  animation: pageEnterBack 340ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+.page-transition-exit-back {
+  animation: pageExitBack 220ms var(--ease-exit) both;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.page-transition-game-enter {
+  animation: gameEnter 420ms var(--ease-smooth) both;
+  will-change: transform, opacity, filter;
+}
+
+.page-transition-game-exit {
+  animation: gameExit 240ms var(--ease-exit) both;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.screen-transition-curtain {
+  animation: screenCurtainPulse 460ms var(--ease-smooth) forwards;
+  pointer-events: none;
+}
+
+/* =========================================================
+ * Modal Backdrop & Panel Enter / Exit Animations
+ * ========================================================= */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalPanelOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+}
+
+.modal-animate-shell[data-state='open'] > div {
+  animation: modalBackdropIn 260ms var(--ease-smooth) both;
+}
+
+.modal-animate-shell[data-state='open'] > div > div {
+  animation: modalPanelIn 320ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+.modal-animate-shell[data-state='closing'] {
+  pointer-events: none;
+}
+
+.modal-animate-shell[data-state='closing'] > div {
+  animation: modalBackdropOut 220ms var(--ease-exit) both;
+}
+
+.modal-animate-shell[data-state='closing'] > div > div {
+  animation: modalPanelOut 210ms var(--ease-exit) both;
+  will-change: transform, opacity;
+}
+
+/* In-game overlays (pause, win, lost, story cutscenes) */
+.overlay-backdrop-in {
+  animation: modalBackdropIn 240ms var(--ease-smooth) both;
+}
+
+.overlay-panel-in {
+  animation: modalPanelIn 320ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+ * Tab Crossfade & Card Stagger Entrance
+ * ========================================================= */
+@keyframes tabContentIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-content-enter {
+  animation: tabContentIn 260ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+@keyframes staggerCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.stagger-card-enter {
+  animation: staggerCardIn 320ms var(--ease-spring) both;
+  animation-delay: var(--stagger-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+/* Smooth tactile lift on interactive menu / level cards */
+.card-lift {
+  transition: transform 200ms var(--ease-spring), border-color 180ms ease, background-color 180ms ease, box-shadow 200ms ease;
+}
+
+.card-lift:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0);
+}
+
+.card-lift:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter-forward,
+  .page-transition-exit-forward,
+  .page-transition-enter-back,
+  .page-transition-exit-back,
+  .page-transition-game-enter,
+  .page-transition-game-exit,
+  .screen-transition-curtain,
+  .modal-animate-shell[data-state='open'] > div,
+  .modal-animate-shell[data-state='open'] > div > div,
+  .modal-animate-shell[data-state='closing'] > div,
+  .modal-animate-shell[data-state='closing'] > div > div,
+  .overlay-backdrop-in,
+  .overlay-panel-in,
+  .tab-content-enter,
+  .stagger-card-enter {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .card-lift {
+    transition: none !important;
+  }
+}
